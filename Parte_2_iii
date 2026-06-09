@@ -1,0 +1,49 @@
+#include <iostream>
+using namespace std;
+
+double byteAKilobyte(double bytes);
+double terabyteAMegabyte(double terabytes);
+double gigabyteAPetabyte(double gigabytes);
+
+int main() {
+    double valor;
+    int opcion;
+
+    cout << "=== CONVERSOR DE UNIDADES ===" << endl;
+    cout << "1. Byte a Kilobyte" << endl;
+    cout << "2. Terabyte a Megabyte" << endl;
+    cout << "3. Gigabyte a Petabyte" << endl;
+    cout << "Seleccione una opcion: ";
+    cin >> opcion;
+
+    cout << "Ingrese el valor a convertir: ";
+    cin >> valor;
+
+    switch (opcion) {
+        case 1:
+            cout << valor << " Bytes = " << byteAKilobyte(valor) << " KB" << endl;
+            break;
+        case 2:
+            cout << valor << " TB = " << terabyteAMegabyte(valor) << " MB" << endl;
+            break;
+        case 3:
+            cout << valor << " GB = " << gigabyteAPetabyte(valor) << " PB" << endl;
+            break;
+        default:
+            cout << "Opcion invalida." << endl;
+    }
+
+    return 0;
+}
+
+double byteAKilobyte(double bytes) {
+    return bytes / 1024.0;
+}
+
+double terabyteAMegabyte(double terabytes) {
+    return terabytes * 1024.0 * 1024.0;
+}
+
+double gigabyteAPetabyte(double gigabytes) {
+    return gigabytes / (1024.0 * 1024.0);
+}
