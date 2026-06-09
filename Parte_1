@@ -1,0 +1,8 @@
+i. ¿Qué es una función? ¿Para qué sirve?
+Una función es un conjunto de sentencias que realizan una tarea determinada y que pueden invocarse mediante un nombre. Sirve para automatizar tareas repetitivas, encapsular código, modularizar el programa y mejorar la legibilidad, confiabilidad y seguridad del código.
+iii. ¿Qué son los parámetros?
+Son las variables declaradas en la cabecera de una función que reciben los valores enviados al momento de la llamada. Se denominan parámetros formales. Pueden pasarse de dos formas: por valor o por referencia.
+iv. ¿Qué son las variables globales?
+El material no las define explícitamente, pero se desprende del concepto de ámbito: son variables declaradas fuera de cualquier función, accesibles desde cualquier parte del programa. A diferencia de las locales, no se destruyen al terminar una función.
+v. ¿Qué son las variables locales?
+Son las variables declaradas dentro del cuerpo de una función o en su cabecera. Solo son accesibles dentro de esa función. La memoria que ocupan se libera cuando la función termina su ejecución. Si otra función tiene una variable con el mismo nombre, son variables completamente distintas.
