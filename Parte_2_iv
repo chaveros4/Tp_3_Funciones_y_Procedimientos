@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+bool buscarPalabra(string cadena, string palabra);
+void imprimirResultado(string palabra, bool encontrada);
+
+int main() {
+    string cadena, palabra;
+
+    cout << "Cadena: ";
+    getline(cin, cadena);
+    cout << "Palabra: ";
+    cin >> palabra;
+
+    bool resultado = buscarPalabra(cadena, palabra);
+    imprimirResultado(palabra, resultado);
+
+    return 0;
+}
+
+bool buscarPalabra(string cadena, string palabra) {
+    int longCadena = cadena.length();
+    int longPalabra = palabra.length();
+
+    for (int i = 0; i <= longCadena - longPalabra; i++) {
+        // Extraer subcadena del mismo largo que la palabra
+        string sub = cadena.substr(i, longPalabra);
+        if (sub == palabra) {
+            // Verificar que sea una palabra completa (bordes: inicio/fin o espacios)
+            bool bordeIzq = (i == 0 || cadena[i - 1] == ' ');
+            bool bordeDer = (i + longPalabra == longCadena || cadena[i + longPalabra] == ' ');
+            if (bordeIzq && bordeDer) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void imprimirResultado(string palabra, bool encontrada) {
+    if (encontrada) {
+        cout << "La palabra \"" << palabra << "\" SI se encuentra en la cadena." << endl;
+    } else {
+        cout << "La palabra \"" << palabra << "\" NO se encuentra en la cadena." << endl;
+    }
+}
